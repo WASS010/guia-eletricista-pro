@@ -1,0 +1,6 @@
+{
+  "name": "50 Lições de Jesus Cristo Ilustradas",
+  "description": "Entenda os principais ensinamentos de Jesus com 50 lições ilustradas. Material visual, prático e organizado para estudar, memorizar e aplicar a Palavra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

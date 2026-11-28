@@ -1,11 +1,28 @@
-<div align="center">
+# Guia Avançado do Eletricista PRO
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Aplicação web estática construída com **React**, **TypeScript**, **Tailwind CSS v4** e **Vite**, pronta para publicação no **Vercel** via **GitHub**.
 
-  <h1>Built with AI Studio</h2>
+## Desenvolvimento local
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Para gerar o build de produção:
 
-</div>
+```bash
+npm run build
+```
+
+## Publicação no GitHub + Vercel
+
+1. Suba os arquivos do projeto para o seu repositório no GitHub (não é necessário enviar `node_modules/` nem `dist/`, pois ambos estão no `.gitignore`).
+2. No Vercel, clique em **Add New... → Project** e importe o repositório do GitHub.
+3. Utilize as seguintes configurações:
+   - **Framework Preset:** `Vite`
+   - **Root Directory:** `./`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   - **Environment Variables:** nenhuma variável é obrigatória.
+4. Clique em **Deploy**.
