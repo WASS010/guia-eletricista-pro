@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -43,7 +43,21 @@ import {
   USAGE_SECTION,
 } from '../data/lessonsData';
 import { BlackFridayRibbons } from './BlackFridayRibbons';
-import { LegalModal, LessonPreviewModal, UpgradeModal } from './Modals';
+
+const LessonPreviewModal = lazy(() =>
+  import('./Modals').then((m) => ({ default: m.LessonPreviewModal }))
+);
+const UpgradeModal = lazy(() =>
+  import('./Modals').then((m) => ({ default: m.UpgradeModal }))
+);
+const LegalModal = lazy(() =>
+  import('./Modals').then((m) => ({ default: m.LegalModal }))
+);
+const PurchaseNotificationPopup = lazy(() =>
+  import('./PurchaseNotificationPopup').then((m) => ({
+    default: m.PurchaseNotificationPopup,
+  }))
+);
 import {
   BonusBookCover,
   BonusGiftIcon,
@@ -63,15 +77,11 @@ function getTodayFormatted(): string {
   return `${dd}/${mm}/${now.getFullYear()}`;
 }
 
-function getMidnightCountdown(): string {
-  const now = new Date();
-  const midnight = new Date(now);
-  midnight.setHours(24, 0, 0, 0);
-  const diff = Math.max(0, Math.floor((midnight.getTime() - now.getTime()) / 1000));
-  const h = String(Math.floor(diff / 3600)).padStart(2, '0');
-  const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
-  const s = String(diff % 60).padStart(2, '0');
-  return `${h}:${m}:${s}`;
+function formatMinutesCountdown(totalSeconds: number): string {
+  const safe = Math.max(0, totalSeconds);
+  const m = String(Math.floor(safe / 60)).padStart(2, '0');
+  const s = String(safe % 60).padStart(2, '0');
+  return `${m}:${s}`;
 }
 
 const PAIN_ICONS: Record<string, React.ReactNode> = {
@@ -157,7 +167,7 @@ function WaveText({
 
 export function LandingPage({ onOpenCheckout }: LandingPageProps) {
   const [todayDate, setTodayDate] = useState(getTodayFormatted);
-  const [countdown, setCountdown] = useState(getMidnightCountdown);
+  const [countdownSeconds, setCountdownSeconds] = useState(19 * 60);
   const [comparePercent, setComparePercent] = useState(42);
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(-1);
 
@@ -177,7 +187,9 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
   }, []);
 
   useEffect(() => {
-    const id = setInterval(() => setCountdown(getMidnightCountdown()), 1000);
+    const id = setInterval(() => {
+      setCountdownSeconds((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
     return () => clearInterval(id);
   }, []);
 
@@ -310,6 +322,8 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
               <SafeImage
                 src={IMAGES.heroMockup}
                 alt="Guia Avançado do Eletricista PRO + 180 fichas visuais"
+                width={763}
+                height={775}
                 fetchPriority="high"
                 loading="eager"
                 className="w-full h-auto mx-auto object-contain drop-shadow-[0_18px_26px_rgba(11,15,20,0.22)]"
@@ -341,7 +355,7 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
             <button
               type="button"
               onClick={() => scrollToSection('oferta')}
-              className="w-full sm:w-auto sm:min-w-[420px] inline-flex items-center justify-center gap-3 py-5 px-9 rounded-[14px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-base sm:text-[20px] btn-cta-pulse transition-all cursor-pointer whitespace-nowrap"
+              className="w-full sm:w-auto sm:min-w-[420px] inline-flex items-center justify-center gap-2 sm:gap-3 py-4 px-5 sm:py-5 sm:px-9 rounded-[14px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[15px] sm:text-[20px] leading-snug text-center btn-cta-pulse transition-all cursor-pointer"
             >
               <span>{HERO_DATA.cta}</span>
               <ArrowRight className="w-5 h-5 shrink-0" />
@@ -359,14 +373,20 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
                       src={av.image}
                       alt={av.name}
                       fallbackTitle={av.initials}
+                      width={44}
+                      height={44}
                       loading="eager"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
                 ))}
               </div>
-              <p className="text-xs sm:text-sm font-semibold text-[#0B0F14] leading-snug text-balance">
-                {HERO_DATA.socialProof}
+              <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0B0F14] leading-snug text-balance">
+                <span
+                  className="w-2.5 h-2.5 rounded-full bg-[#00C875] inline-block shrink-0 online-dot-slow"
+                  aria-hidden="true"
+                />
+                <span>{HERO_DATA.socialProof}</span>
               </p>
             </div>
           </div>
@@ -468,6 +488,9 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
                     <SafeImage
                       src={lesson.image}
                       alt={isClone ? '' : `${lesson.number}: ${lesson.title}`}
+                      width={469}
+                      height={800}
+                      loading="lazy"
                       className="w-full h-full object-cover object-center"
                     />
                   </div>
@@ -542,10 +565,10 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
             <button
               type="button"
               onClick={() => scrollToSection('oferta')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 py-5 px-11 rounded-[16px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-lg sm:text-xl shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.5)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all cursor-pointer whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-3 py-4 px-5 sm:py-5 sm:px-11 rounded-[16px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[15px] sm:text-xl leading-snug text-center shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.5)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all cursor-pointer"
             >
               <span>{MECHANISM_DATA.cta}</span>
-              <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
+              <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
             </button>
           </div>
         </div>
@@ -580,6 +603,9 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
             <SafeImage
               src={IMAGES.comparisonClean}
               alt="Quadro de distribuição elétrica detalhado e organizado"
+              width={720}
+              height={720}
+              loading="lazy"
               className="absolute inset-0 w-full h-full object-cover"
             />
 
@@ -590,6 +616,9 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
               <SafeImage
                 src={IMAGES.comparisonMessy}
                 alt="Quadro elétrico com cablagem desorganizada"
+                width={720}
+                height={720}
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -665,10 +694,10 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
             <button
               type="button"
               onClick={() => scrollToSection('oferta')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 py-4 px-9 rounded-[14px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-lg shadow-[0_12px_26px_-10px_rgba(245,184,0,0.45)] transition-all cursor-pointer whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 py-4 px-5 sm:px-9 rounded-[14px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[15px] sm:text-lg leading-snug text-center shadow-[0_12px_26px_-10px_rgba(245,184,0,0.45)] transition-all cursor-pointer"
             >
               <span>{COMPARISON_DATA.cta}</span>
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-5 h-5 shrink-0" />
             </button>
           </div>
         </div>
@@ -706,6 +735,9 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
                     <SafeImage
                       src={photo.src}
                       alt={isClone ? '' : photo.caption}
+                      width={600}
+                      height={600}
+                      loading="lazy"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
@@ -750,8 +782,11 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
         <div data-reveal="" className="max-w-[900px] mx-auto">
           <div className="w-full max-w-[600px] mx-auto mb-7">
             <SafeImage
-              src="/src/assets/images/mockup_guia_eletricista_pro_banner.png"
+              src="/src/assets/images/mockup_guia_eletricista_pro_banner.webp"
               alt="Mockup do Guia Avançado do Eletricista PRO e fichas ilustradas"
+              width={899}
+              height={676}
+              loading="lazy"
               className="w-full h-auto aspect-[4/3] object-contain drop-shadow-[0_18px_32px_rgba(37,99,235,0.28)]"
             />
           </div>
@@ -772,10 +807,10 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
           <button
             type="button"
             onClick={() => scrollToSection('oferta')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 py-5 px-11 rounded-[16px] bg-[#FACC15] hover:bg-[#F5B800] text-[#0B0F14] font-bold text-lg sm:text-xl shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.55)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all cursor-pointer whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-3 py-4 px-5 sm:py-5 sm:px-11 rounded-[16px] bg-[#FACC15] hover:bg-[#F5B800] text-[#0B0F14] font-bold text-[15px] sm:text-xl leading-snug text-center shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.55)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all cursor-pointer"
           >
             <span>{URGENCY_SECTION.cta}</span>
-            <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
           </button>
         </div>
       </section>
@@ -839,6 +874,9 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
               <SafeImage
                 src={IMAGES.heroMockup}
                 alt="Pacote Completo Guia Avançado do Eletricista PRO"
+                width={763}
+                height={775}
+                loading="lazy"
                 className="w-full h-auto max-h-[300px] object-contain mx-auto drop-shadow-[0_18px_26px_rgba(11,15,20,0.22)]"
               />
             </div>
@@ -942,12 +980,12 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-white py-16 sm:py-20" id="oferta">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-5">
           <div data-reveal="" className="text-center max-w-[760px] mx-auto mb-10">
-            <span className="inline-flex items-center gap-2 bg-[#0B0F14] text-[#FACC15] border border-[#1E40AF]/50 font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-md">
-              <Clock className="w-4 h-4 shrink-0" />
+            <span className="inline-flex items-center gap-2 bg-gradient-to-r from-[#DC2626] via-[#EF4444] to-[#DC2626] text-white border border-[#FCA5A5]/50 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-[0_10px_26px_-6px_rgba(220,38,38,0.68)] tracking-wide">
+              <Clock className="w-4 h-4 shrink-0 text-[#FACC15]" />
               <span className="hidden sm:inline">{OFFER_DATA.urgLabel}</span>
               <span className="sm:hidden">{OFFER_DATA.urgLabelShort}</span>
-              <b className="tabular-nums bg-[#1E40AF] text-white px-2.5 py-0.5 rounded-md">
-                {countdown}
+              <b className="tabular-nums bg-[#0B0F14] text-[#FACC15] font-extrabold px-2.5 py-0.5 rounded-md border border-white/15">
+                {formatMinutesCountdown(countdownSeconds)}
               </b>
             </span>
             <h2
@@ -974,8 +1012,11 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
 
               <div className="my-5 w-full max-w-[320px] mx-auto animate-floaty">
                 <SafeImage
-                  src="/src/assets/images/kit_completo_eletricista_pro.png"
+                  src="/src/assets/images/kit_completo_eletricista_pro.webp"
                   alt="Pacote Completo Eletricista PRO"
+                  width={720}
+                  height={540}
+                  loading="lazy"
                   className="w-full h-auto max-h-[220px] object-contain mx-auto drop-shadow-[0_16px_24px_rgba(11,15,20,0.22)]"
                 />
               </div>
@@ -1016,7 +1057,7 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
               <button
                 type="button"
                 onClick={() => onOpenCheckout(null)}
-                className="w-full py-5 px-6 rounded-[14px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-base sm:text-xl btn-cta-pulse flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+                className="w-full py-4 px-4 sm:py-5 sm:px-6 rounded-[14px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[15px] sm:text-xl leading-snug text-center btn-cta-pulse flex items-center justify-center gap-2 sm:gap-2.5 transition-all cursor-pointer"
               >
                 <span>{OFFER_DATA.cta}</span>
                 <ArrowRight className="w-5 h-5 shrink-0" />
@@ -1150,10 +1191,10 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
             <button
               type="button"
               onClick={() => scrollToSection('oferta')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 py-5 px-11 rounded-[16px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-lg sm:text-xl shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.55)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all cursor-pointer whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-3 py-4 px-5 sm:py-5 sm:px-11 rounded-[16px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[15px] sm:text-xl leading-snug text-center shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.55)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all cursor-pointer"
             >
               <span>{STEPS_DATA.cta}</span>
-              <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
+              <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
             </button>
           </div>
         </div>
@@ -1237,22 +1278,16 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
               ]}
             />
           </h2>
-          <p
-            data-wave-text=""
-            className="text-sm sm:text-base text-[#DBEAFE] max-w-[58ch] leading-relaxed"
-          >
-            <WaveText text={CLOSING_DATA.body} />
-          </p>
           <p data-wave-text="" className="text-sm sm:text-base font-bold text-white">
             <WaveText text={CLOSING_DATA.highlight} />
           </p>
           <button
             type="button"
             onClick={() => scrollToSection('oferta')}
-            className="mt-2 w-full sm:w-auto inline-flex items-center justify-center gap-3 py-5 px-11 rounded-[16px] bg-[#FACC15] hover:bg-[#F5B800] text-[#0B0F14] font-bold text-lg sm:text-xl shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.55)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all cursor-pointer whitespace-nowrap"
+            className="mt-2 w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-3 py-4 px-5 sm:py-5 sm:px-11 rounded-[16px] bg-[#FACC15] hover:bg-[#F5B800] text-[#0B0F14] font-bold text-[15px] sm:text-xl leading-snug text-center shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.55)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all cursor-pointer"
           >
             <span>{CLOSING_DATA.cta}</span>
-            <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
           </button>
           <p className="mt-1 text-xs sm:text-sm text-[#DBEAFE]">{CLOSING_DATA.micro}</p>
         </div>
@@ -1295,23 +1330,33 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
         </div>
       </footer>
 
-      <LessonPreviewModal
-        lesson={selectedLesson}
-        onClose={() => setSelectedLesson(null)}
-        onGoToOffer={() => scrollToSection('oferta')}
-      />
+      <Suspense fallback={null}>
+        {selectedLesson && (
+          <LessonPreviewModal
+            lesson={selectedLesson}
+            onClose={() => setSelectedLesson(null)}
+            onGoToOffer={() => scrollToSection('oferta')}
+          />
+        )}
 
-      <UpgradeModal
-        open={upgradeModalOpen}
-        onClose={() => setUpgradeModalOpen(false)}
-        onAcceptDiscount={() => {
-          setUpgradeModalOpen(false);
-          onOpenCheckout('PRO15');
-        }}
-        onKeepOriginal={() => setUpgradeModalOpen(false)}
-      />
+        {upgradeModalOpen && (
+          <UpgradeModal
+            open={upgradeModalOpen}
+            onClose={() => setUpgradeModalOpen(false)}
+            onAcceptDiscount={() => {
+              setUpgradeModalOpen(false);
+              onOpenCheckout('PRO29');
+            }}
+            onKeepOriginal={() => setUpgradeModalOpen(false)}
+          />
+        )}
 
-      <LegalModal type={legalModal} onClose={() => setLegalModal(null)} />
+        {legalModal && (
+          <LegalModal type={legalModal} onClose={() => setLegalModal(null)} />
+        )}
+
+        <PurchaseNotificationPopup />
+      </Suspense>
     </div>
   );
 }

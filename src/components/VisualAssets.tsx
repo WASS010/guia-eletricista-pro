@@ -50,6 +50,8 @@ interface SafeImageProps {
   fallbackTitle?: string;
   fetchPriority?: 'high' | 'low' | 'auto';
   loading?: 'lazy' | 'eager';
+  width?: number;
+  height?: number;
 }
 
 export function SafeImage({
@@ -59,6 +61,8 @@ export function SafeImage({
   fallbackTitle = 'Guia Avançado do Eletricista PRO',
   fetchPriority,
   loading = 'lazy',
+  width,
+  height,
 }: SafeImageProps) {
   const [errored, setErrored] = useState(false);
 
@@ -81,6 +85,8 @@ export function SafeImage({
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
       referrerPolicy="no-referrer"
       loading={loading}
       decoding="async"
@@ -101,6 +107,8 @@ export function BonusBookCover({ bonus }: { bonus: BonusItem }) {
         <img
           src={bonus.coverImage}
           alt=""
+          width={600}
+          height={600}
           className="w-full h-full object-cover scale-x-[-1.25] scale-y-[1.25] blur-md opacity-75"
           loading="lazy"
           decoding="async"
@@ -117,6 +125,9 @@ export function BonusBookCover({ bonus }: { bonus: BonusItem }) {
           src={bonus.coverImage}
           alt={`${bonus.num}: ${bonus.title}`}
           fallbackTitle={bonus.title}
+          width={600}
+          height={600}
+          loading="lazy"
           className="h-full w-auto max-w-[82%] object-contain drop-shadow-[0_14px_24px_rgba(7,12,24,0.6)]"
         />
       </div>
@@ -128,9 +139,12 @@ export function GuaranteeSealEmblem() {
   return (
     <div className="relative shrink-0 w-[164px] h-[164px] sm:w-[184px] sm:h-[184px] flex items-center justify-center select-none">
       <SafeImage
-        src="/src/assets/images/selo_garantia_7_dias.png"
+        src="/src/assets/images/selo_garantia_7_dias.webp"
         alt="Selo de garantia incondicional de 7 dias"
         fallbackTitle="Garantia de 7 Dias"
+        width={380}
+        height={380}
+        loading="lazy"
         className="w-full h-full object-contain drop-shadow-[0_12px_22px_rgba(11,15,20,0.22)]"
       />
     </div>

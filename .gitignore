@@ -3,9 +3,13 @@ build/
 dist/
 coverage/
 .DS_Store
+Thumbs.db
 *.log
+*.local
 .env*
 !.env.example
 .vercel/
 .aistudio/
+.vscode/
+.idea/
 

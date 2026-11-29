@@ -130,10 +130,10 @@ export function LessonPreviewModal({
                 onClose();
                 onGoToOffer();
               }}
-              className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-base shadow-[0_10px_24px_-8px_rgba(245,184,0,0.45)] transition-all cursor-pointer whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 sm:px-6 rounded-xl bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[14px] sm:text-base leading-snug text-center shadow-[0_10px_24px_-8px_rgba(245,184,0,0.45)] transition-all cursor-pointer"
             >
               <span>QUERO AS 180 FICHAS VISUAIS</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
         </div>
@@ -185,44 +185,44 @@ export function UpgradeModal({
           <span className="text-sm text-white/95">
             Leve o Pacote Completo Eletricista PRO com{' '}
             <b className="text-white underline decoration-white/60 underline-offset-2">
-              15% de desconto imediato no checkout
+              29% de desconto imediato no checkout
             </b>
             .
           </span>
         </div>
 
-        <div className="relative mt-3 bg-white rounded-[28px] border-2 border-[#F5B800] shadow-2xl p-6 sm:p-8 overflow-hidden">
+        <div className="relative mt-0 sm:mt-3 bg-white rounded-[24px] sm:rounded-[28px] border-2 border-[#F5B800] shadow-2xl p-5 sm:p-8 overflow-hidden">
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar oferta especial"
-            className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#0B0F14]/10 hover:bg-[#0B0F14]/20 text-[#0B0F14] grid place-items-center transition-colors cursor-pointer"
+            className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 w-9 h-9 rounded-full bg-[#0B0F14]/10 hover:bg-[#0B0F14]/20 text-[#0B0F14] grid place-items-center transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pr-10 mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#1E40AF]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pr-10 mb-2.5 sm:mb-3">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1E40AF]">
               Condição exclusiva de permanência
             </span>
-            <span className="bg-[#2F6F54] text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-sm whitespace-nowrap">
-              Cupom PRO15 aplicado
+            <span className="bg-[#2F6F54] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full shadow-sm whitespace-nowrap">
+              Cupom PRO29 aplicado
             </span>
           </div>
 
           <h3
             id="upgrade-modal-title"
-            className="text-2xl sm:text-3xl font-bold text-[#0B0F14] leading-tight mb-2"
+            className="text-xl sm:text-3xl font-bold text-[#0B0F14] leading-tight mb-1.5 sm:mb-2"
           >
             Pacote Completo Eletricista PRO + 4 Bônus
           </h3>
-          <p className="text-sm sm:text-base text-[#475569] mb-5">
-            Garanta as 180 fichas visuais e os 4 materiais complementares com 15% de desconto adicional nesta sessão.
+          <p className="text-[13px] sm:text-base text-[#475569] leading-snug mb-4 sm:mb-5">
+            Garanta as 180 fichas visuais e os 4 materiais complementares com 29% de desconto adicional nesta sessão.
           </p>
 
-          <div className="grid sm:grid-cols-[1.2fr_0.85fr] gap-5 items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-[1.2fr_0.85fr] gap-4 sm:gap-5 items-center">
             <div>
-              <ul className="space-y-2.5 text-sm font-semibold text-[#0B0F14]">
+              <ul className="space-y-2 sm:space-y-2.5 text-[13px] sm:text-sm font-semibold text-[#0B0F14]">
                 {[
                   'Guia Avançado do Eletricista PRO (180 Fichas Visuais)',
                   'Bônus #01: Guia de Simbologia Elétrica',
@@ -231,19 +231,19 @@ export function UpgradeModal({
                   'Bônus #04: Caderno de Revisão do Eletricista PRO',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 w-5 h-5 rounded-full bg-[#1E40AF] text-white grid place-items-center shrink-0">
+                    <span className="mt-0.5 w-5 h-5 rounded-full bg-[#00B86B] text-white grid place-items-center shrink-0">
                       <Check className="w-3 h-3" strokeWidth={3} />
                     </span>
                     <span className="leading-snug">{item}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-3.5 px-3 py-2.5 rounded-xl bg-[#EEF3FA] border border-[#1E40AF]/30 text-[#162D59] text-xs font-bold text-center">
+              <div className="mt-3 sm:mt-3.5 px-3 py-2 sm:py-2.5 rounded-xl bg-[#EEF3FA] border border-[#1E40AF]/30 text-[#162D59] text-[11.5px] sm:text-xs font-bold text-center">
                 Material digital para celular/PC/impressão + Garantia de 7 dias
               </div>
             </div>
 
-            <div className="relative overflow-hidden bg-[#0B0F14] text-white rounded-2xl p-5 text-center shadow-lg border border-[#FACC15]/40">
+            <div className="relative overflow-hidden bg-[#0B0F14] text-white rounded-2xl p-4 sm:p-5 text-center shadow-lg border border-[#FACC15]/40">
               <img
                 src={IMAGES.heroMockup}
                 alt=""
@@ -258,29 +258,29 @@ export function UpgradeModal({
                 <small className="block text-white/90 font-semibold text-xs mb-1">
                   De <s>R$ 97,00</s> / R$ 27,90 por apenas:
                 </small>
-                <span className="block text-[#FACC15] font-extrabold text-4xl sm:text-5xl leading-none tabular-nums my-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
-                  R$23,72
+                <span className="block text-[#FACC15] font-extrabold text-4xl sm:text-5xl leading-none tabular-nums my-1.5 sm:my-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+                  R$19,90
                 </span>
-                <span className="block text-white/90 text-xs mt-2">
+                <span className="block text-white/90 text-xs mt-1.5 sm:mt-2">
                   Pagamento único · Sem mensalidades
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="grid gap-2.5 mt-6">
+          <div className="grid gap-2.5 mt-4 sm:mt-6">
             <button
               type="button"
               onClick={onAcceptDiscount}
-              className="w-full py-5 px-8 rounded-[16px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-base sm:text-xl shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.5)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+              className="w-full py-4 px-4 sm:py-5 sm:px-8 rounded-[16px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[13.5px] sm:text-xl leading-tight text-center shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.5)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all flex items-center justify-center gap-2 sm:gap-2.5 cursor-pointer"
             >
-              <span>RESGATAR 15% OFF E GARANTIR MEU GUIA PRO</span>
+              <span>RESGATAR 29% OFF E GARANTIR MEU GUIA PRO</span>
               <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
             </button>
             <button
               type="button"
               onClick={onKeepOriginal}
-              className="w-full py-3 px-4 rounded-xl border border-[#0B0F14]/20 bg-[#EEF3FA]/70 hover:bg-[#EEF3FA] text-[#475569] hover:text-[#0B0F14] font-semibold text-sm transition-colors cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl border border-[#0B0F14]/20 bg-[#EEF3FA]/70 hover:bg-[#EEF3FA] text-[#475569] hover:text-[#0B0F14] font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
             >
               Continuar vendo a página sem desconto
             </button>
@@ -341,7 +341,7 @@ export function CouponPopupModal({
             Cupom exclusivo!
           </h3>
           <p className="text-sm text-white/90 mt-1">
-            Não feche essa tela. Você ganhou 15% OFF para garantir seu Guia Eletricista PRO agora.
+            Não feche essa tela. Você ganhou 29% OFF para garantir seu Guia Eletricista PRO agora.
           </p>
         </div>
 
@@ -351,21 +351,21 @@ export function CouponPopupModal({
               Código do cupom liberado
             </p>
             <p className="text-2xl font-extrabold text-[#0B0F14] tracking-widest mt-1 tabular-nums">
-              PRO15
+              PRO29
             </p>
             <p className="text-sm text-[#475569] mt-1">
               De <s>R$ 27,90</s> por apenas{' '}
-              <strong className="text-[#1E40AF] text-base">R$ 23,72</strong>
+              <strong className="text-[#1E40AF] text-base">R$ 19,90</strong>
             </p>
           </div>
 
           <button
             type="button"
             onClick={onApplyCoupon}
-            className="w-full py-3.5 px-5 rounded-xl bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-base shadow-[0_10px_20px_-5px_rgba(245,184,0,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3.5 px-4 sm:px-5 rounded-xl bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[14px] sm:text-base leading-snug text-center shadow-[0_10px_20px_-5px_rgba(245,184,0,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Sparkles className="w-4 h-4" />
-            <span>APLICAR CUPOM DE 15% AGORA</span>
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span>APLICAR CUPOM DE 29% AGORA</span>
           </button>
 
           <button

@@ -1,6 +1,6 @@
 # Guia Avançado do Eletricista PRO
 
-Aplicação web estática construída com **React**, **TypeScript**, **Tailwind CSS v4** e **Vite**, pronta para publicação no **Vercel** via **GitHub**.
+Aplicação web estática construída com **React 19**, **TypeScript**, **Tailwind CSS v4** e **Vite**, pronta para publicação no **GitHub** e hospedagem na **Vercel / v0**.
 
 ## Desenvolvimento local
 
@@ -9,20 +9,42 @@ npm install
 npm run dev
 ```
 
-Para gerar o build de produção:
+Para validar tipos e gerar o build de produção:
 
 ```bash
+npm run lint
 npm run build
 ```
 
-## Publicação no GitHub + Vercel
+## 1. Publicar no GitHub
 
-1. Suba os arquivos do projeto para o seu repositório no GitHub (não é necessário enviar `node_modules/` nem `dist/`, pois ambos estão no `.gitignore`).
-2. No Vercel, clique em **Add New... → Project** e importe o repositório do GitHub.
-3. Utilize as seguintes configurações:
+No diretório raiz do projeto, execute:
+
+```bash
+git init
+git add .
+git commit -m "chore: prepara projeto Guia Eletricista PRO para producao"
+git branch -M main
+git remote add origin https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
+git push -u origin main
+```
+
+> Os diretórios `node_modules/`, `dist/` e arquivos locais já estão ignorados no `.gitignore`.
+
+## 2. Hospedar na Vercel / v0
+
+1. Acesse sua conta na **Vercel** (ou importe o repositório diretamente pelo painel integrado da **v0 / Vercel**).
+2. Selecione **Add New... → Project** e conecte o repositório publicado no GitHub.
+3. As configurações já estão automatizadas em `vercel.json`:
    - **Framework Preset:** `Vite`
    - **Root Directory:** `./`
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-   - **Environment Variables:** nenhuma variável é obrigatória.
+   - **Environment Variables:** nenhuma variável de ambiente é necessária.
 4. Clique em **Deploy**.
+
+### Alternativa via CLI da Vercel
+
+```bash
+npx vercel --prod
+```

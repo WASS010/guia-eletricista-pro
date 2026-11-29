@@ -1,3 +1,5 @@
+import heroMockupUrl from '../assets/images/guia_eletricista_pro.webp';
+
 export interface LessonPreview {
   id: string;
   number: string;
@@ -26,13 +28,9 @@ export interface BonusItem {
 }
 
 export const IMAGES = {
-  heroMockup: '/src/assets/images/guia_eletricista_pro.png',
-  sheetResidential: '/src/assets/images/ficha_visual_residencial_1795566059739.jpg',
-  sheetIndustrial: '/src/assets/images/ficha_visual_industrial_1795566060220.jpg',
-  conventionalBefore: '/src/assets/images/eletricista_texto_convencional_1795566058739.jpg',
-  studyLifestyle: '/src/assets/images/estudo_eletricista_bancada_1795566060243.jpg',
-  comparisonClean: '/src/assets/images/comparacao_quadro_detalhado.png',
-  comparisonMessy: '/src/assets/images/comparacao_quadro_desorganizado.png',
+  heroMockup: heroMockupUrl,
+  comparisonClean: '/src/assets/images/comparacao_quadro_detalhado.webp',
+  comparisonMessy: '/src/assets/images/comparacao_quadro_desorganizado.webp',
 } as const;
 
 export const HERO_DATA = {
@@ -50,35 +48,35 @@ export const HERO_DATA = {
     'Consulte pelo celular, computador ou tablet.',
   ],
   cta: 'QUERO MEU GUIA ELETRICISTA PRO',
-  socialProof: 'Conhecimento técnico na palma da sua mão.',
+  socialProof: '+1.270 alunos do Guia Eletricista PRO',
   avatars: [
     {
       initials: 'CS',
       name: 'Carlos Silva',
       bg: '#0B0F14',
       color: '#FACC15',
-      image: '/src/assets/images/avatar_01.jpg',
+      image: '/src/assets/images/avatar_01.webp',
     },
     {
       initials: 'RM',
       name: 'Ricardo Mendes',
       bg: '#1E40AF',
       color: '#FFFFFF',
-      image: '/src/assets/images/avatar_02.jpg',
+      image: '/src/assets/images/avatar_02.webp',
     },
     {
       initials: 'FA',
       name: 'Felipe Almeida',
       bg: '#FACC15',
       color: '#0B0F14',
-      image: '/src/assets/images/avatar_03.jpg',
+      image: '/src/assets/images/avatar_03.webp',
     },
     {
       initials: 'LS',
       name: 'Lucas Santos',
       bg: '#162D59',
       color: '#FFFFFF',
-      image: '/src/assets/images/avatar_04.jpg',
+      image: '/src/assets/images/avatar_04.webp',
     },
   ],
 };
@@ -112,7 +110,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Inverter os fios de fase e retorno do sensor ou deixar emendas frouxas sem conferência.',
     dailyAction: 'Confira os 3 passos ilustrados da ficha e teste todas as conexões antes de energizar.',
     prayer: 'Passo a passo ilustrado para consulta imediata na bancada ou no celular.',
-    image: '/src/assets/images/ficha_previa_01.jpg',
+    image: '/src/assets/images/ficha_previa_01.webp',
     themeColor: '#0B0F14',
   },
   {
@@ -127,7 +125,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Iniciar a instalação sem confirmar ausência de tensão ou sem verificar o esquema do fabricante.',
     dailyAction: 'Revise o checklist de preparação da ficha antes de abrir qualquer ponto de iluminação.',
     prayer: 'Preparação organizada reduz o tempo de execução e elimina falhas de montagem.',
-    image: '/src/assets/images/ficha_previa_02.jpg',
+    image: '/src/assets/images/ficha_previa_02.webp',
     themeColor: '#1E40AF',
   },
   {
@@ -142,7 +140,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Deixar o condutor antigo sem isolamento ou inverter fase com o retorno da lâmpada.',
     dailyAction: 'Siga a legenda de cores da ficha para conferir cada borne antes de religar o disjuntor.',
     prayer: 'Automação residencial descomplicada com diagramas fotográficos reais.',
-    image: '/src/assets/images/ficha_previa_03.jpg',
+    image: '/src/assets/images/ficha_previa_03.webp',
     themeColor: '#0B0F14',
   },
   {
@@ -157,7 +155,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Reaproveitar fios sem identificação prévia e gerar inversão na remontagem do quadro.',
     dailyAction: 'Acompanhe os 4 passos visuais da ficha para manter cada condutor devidamente identificado.',
     prayer: 'Clareza visual em cada etapa dentro do quadro de distribuição.',
-    image: '/src/assets/images/ficha_previa_04.jpg',
+    image: '/src/assets/images/ficha_previa_04.webp',
     themeColor: '#1E40AF',
   },
   {
@@ -172,7 +170,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Confiar cegamente nas cores antigas dos cabos sem testar com instrumento de medição.',
     dailyAction: 'Execute o roteiro de medição em 4 etapas mostrado nos quadros ilustrados da ficha.',
     prayer: 'Medição prévia é a base de qualquer manutenção elétrica confiável.',
-    image: '/src/assets/images/ficha_previa_05.jpg',
+    image: '/src/assets/images/ficha_previa_05.webp',
     themeColor: '#0B0F14',
   },
   {
@@ -187,7 +185,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Confundir barramento de neutro com barramento de terra ou omitir o dispositivo DR.',
     dailyAction: 'Use o mapa visual da ficha para revisar a arquitetura completa de um QDC moderno.',
     prayer: 'Visão clara de todos os componentes essenciais do quadro elétrico.',
-    image: '/src/assets/images/ficha_previa_06.jpg',
+    image: '/src/assets/images/ficha_previa_06.webp',
     themeColor: '#1E40AF',
   },
   {
@@ -202,7 +200,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Interromper a alimentação do próprio sensor ao tentar instalar o interruptor manual.',
     dailyAction: 'Compare os 4 diagramas sequenciais da ficha para visualizar exatamente onde fazer a derivação.',
     prayer: 'Esquemas passo a passo que tornam ligações combinadas fáceis de entender.',
-    image: '/src/assets/images/ficha_previa_07.jpg',
+    image: '/src/assets/images/ficha_previa_07.webp',
     themeColor: '#0B0F14',
   },
   {
@@ -217,7 +215,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Fazer emendas precárias com fita isolante em circuito de alta potência sujeito a aquecimento.',
     dailyAction: 'Confira as orientações de preparação e conferência de condutores na ficha antes da ligação.',
     prayer: 'Conexões seguras evitam mau contato e superaquecimento em circuitos de alta carga.',
-    image: '/src/assets/images/ficha_previa_08.jpg',
+    image: '/src/assets/images/ficha_previa_08.webp',
     themeColor: '#1E40AF',
   },
   {
@@ -232,7 +230,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Deixar emendas soltas sem conectores de torção dentro da canopla ou caixa de passagem.',
     dailyAction: 'Siga o diagrama da ficha para conferir ventilação, exaustão e acabamento final organizado.',
     prayer: 'Detalhes visuais que facilitam futuras manutenções e garantem acabamento profissional.',
-    image: '/src/assets/images/ficha_previa_09.jpg',
+    image: '/src/assets/images/ficha_previa_09.webp',
     themeColor: '#0B0F14',
   },
   {
@@ -247,7 +245,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Morder ou cortar fios de cobre durante o desencapamento com ferramenta inadequada.',
     dailyAction: 'Consulte a referência visual da ficha para padronizar a decapagem dos seus condutores.',
     prayer: 'Capricho e técnica na preparação fazem toda a diferença na durabilidade da conexão.',
-    image: '/src/assets/images/ficha_previa_10.jpg',
+    image: '/src/assets/images/ficha_previa_10.webp',
     themeColor: '#1E40AF',
   },
   {
@@ -262,7 +260,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Cortar os cabos curtos demais ou acomodá-los torcidos antes da fixação dos bornes.',
     dailyAction: 'Visualize os 4 quadros fotográficos da ficha para montar tomadas duplas com agilidade.',
     prayer: 'Organização prévia garante encaixe limpo, seguro e livre de folgas.',
-    image: '/src/assets/images/ficha_previa_11.jpg',
+    image: '/src/assets/images/ficha_previa_11.webp',
     themeColor: '#0B0F14',
   },
   {
@@ -277,7 +275,7 @@ export const LESSON_PREVIEWS: LessonPreview[] = [
     commonMistake: 'Entregar o ponto energizado sem testar polaridade e aterramento no testador de tomadas.',
     dailyAction: 'Siga os 6 passos numerados da ficha e confira o alerta de segurança antes de finalizar.',
     prayer: 'Testes finais garantem segurança para o usuário e tranquilidade para o profissional.',
-    image: '/src/assets/images/ficha_previa_12.jpg',
+    image: '/src/assets/images/ficha_previa_12.webp',
     themeColor: '#1E40AF',
   },
 ];
@@ -336,32 +334,32 @@ export const USAGE_SECTION = {
 
 export const USAGE_PHOTOS = [
   {
-    src: '/src/assets/images/uso_eletricista_01.png',
+    src: '/src/assets/images/uso_eletricista_01.webp',
     caption: 'Eletricista consultando o guia de instalação',
     tag: 'Na prática',
   },
   {
-    src: '/src/assets/images/uso_eletricista_02.png',
+    src: '/src/assets/images/uso_eletricista_02.webp',
     caption: 'Eletricistas consultando diagramas técnicos em conjunto',
     tag: 'Obra e campo',
   },
   {
-    src: '/src/assets/images/uso_eletricista_03.png',
+    src: '/src/assets/images/uso_eletricista_03.webp',
     caption: 'Estudo de instalações elétricas em casa',
     tag: 'Estudo em casa',
   },
   {
-    src: '/src/assets/images/uso_eletricista_04.png',
+    src: '/src/assets/images/uso_eletricista_04.webp',
     caption: 'Profissional com o Guia Eletricista PRO',
     tag: 'Guia PRO',
   },
   {
-    src: '/src/assets/images/uso_eletricista_05.png',
+    src: '/src/assets/images/uso_eletricista_05.webp',
     caption: 'Técnico eletricista consultando o guia pelo celular',
     tag: 'No celular',
   },
   {
-    src: '/src/assets/images/uso_eletricista_06.png',
+    src: '/src/assets/images/uso_eletricista_06.webp',
     caption: 'Workshop e treinamento prático de instalações elétricas',
     tag: 'Treinamento técnico',
   },
@@ -371,7 +369,6 @@ export const URGENCY_SECTION = {
   title: 'Quantas vezes você deixou de aproveitar uma oportunidade por não se sentir preparado o suficiente?',
   paragraphs: [
     'O mercado valoriza profissionais que buscam conhecimento, entendem os sistemas elétricos e se preocupam com a qualidade e a segurança do seu trabalho.',
-    'Quanto mais você compreende os conceitos da elétrica, melhores são as condições para desenvolver suas habilidades profissionais.',
     'Com 18 instalações e 180 fichas visuais, você terá uma biblioteca de conhecimento organizada para acompanhar sua evolução.',
   ],
   highlight: 'Não dependa apenas da memória. Tenha uma fonte de estudo sempre à disposição.',
@@ -439,7 +436,7 @@ export const BONUSES: BonusItem[] = [
     originalValue: 'INCLUSO',
     accentHex: '#0B0F14',
     pagesLabel: 'Simbologia visual',
-    coverImage: '/src/assets/images/bonus_01_simbologia.png',
+    coverImage: '/src/assets/images/bonus_01_simbologia.webp',
   },
   {
     num: 'BÔNUS #02',
@@ -451,7 +448,7 @@ export const BONUSES: BonusItem[] = [
     originalValue: 'INCLUSO',
     accentHex: '#162D59',
     pagesLabel: 'Guia de componentes',
-    coverImage: '/src/assets/images/bonus_02_componentes.png',
+    coverImage: '/src/assets/images/bonus_02_componentes.webp',
   },
   {
     num: 'BÔNUS #03',
@@ -463,7 +460,7 @@ export const BONUSES: BonusItem[] = [
     originalValue: 'INCLUSO',
     accentHex: '#141A23',
     pagesLabel: 'Boas práticas',
-    coverImage: '/src/assets/images/bonus_03_seguranca.png',
+    coverImage: '/src/assets/images/bonus_03_seguranca.webp',
   },
   {
     num: 'BÔNUS #04',
@@ -475,7 +472,7 @@ export const BONUSES: BonusItem[] = [
     originalValue: 'INCLUSO',
     accentHex: '#1E40AF',
     pagesLabel: 'Caderno prático',
-    coverImage: '/src/assets/images/bonus_04_caderno.png',
+    coverImage: '/src/assets/images/bonus_04_caderno.webp',
   },
 ];
 

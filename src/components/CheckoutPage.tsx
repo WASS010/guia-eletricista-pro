@@ -67,7 +67,7 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
   const [couponInput, setCouponInput] = useState(initialCoupon || '');
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(initialCoupon);
   const [couponMessage, setCouponMessage] = useState<string | null>(
-    initialCoupon ? 'Cupom de 15% OFF aplicado!' : null
+    initialCoupon ? 'Cupom de 29% OFF aplicado!' : null
   );
 
   const [couponPopupOpen, setCouponPopupOpen] = useState(false);
@@ -126,7 +126,7 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
 
   const basePrice = OFFER_DATA.priceNow;
   const bumpPrice = orderBumpSelected ? ORDER_BUMP_DATA.price : 0;
-  const discountRate = appliedCoupon ? 0.15 : 0;
+  const discountRate = appliedCoupon ? (basePrice - 19.9) / basePrice : 0;
   const discountAmount = Number(((basePrice + bumpPrice) * discountRate).toFixed(2));
   const totalAmount = Number((basePrice + bumpPrice - discountAmount).toFixed(2));
 
@@ -166,15 +166,21 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
   const handleApplyCouponCode = (rawCode?: string) => {
     const code = (rawCode ?? couponInput).trim().toUpperCase();
     if (!code) {
-      setCouponMessage('Digite um código de cupom válido (ex: PRO15).');
+      setCouponMessage('Digite um código de cupom válido (ex: PRO29).');
       return;
     }
-    if (code === 'PRO15' || code === 'BOPEN15' || code === 'DESCONTO15') {
+    if (
+      code === 'PRO29' ||
+      code === 'PRO15' ||
+      code === 'BOPEN15' ||
+      code === 'DESCONTO15' ||
+      code === 'DESCONTO29'
+    ) {
       setAppliedCoupon(code);
       setCouponInput(code);
-      setCouponMessage(`Cupom ${code} aplicado! Você ganhou 15% de desconto.`);
+      setCouponMessage(`Cupom ${code} aplicado! Você ganhou 29% de desconto.`);
     } else {
-      setCouponMessage('Cupom inválido. Tente usar o cupom PRO15.');
+      setCouponMessage('Cupom inválido. Tente usar o cupom PRO29.');
     }
   };
 
@@ -269,9 +275,9 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
           <button
             type="button"
             onClick={handleAttemptBack}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#02233C] hover:text-[#00AF7B] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-[#02233C] hover:text-[#00AF7B] transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 shrink-0" />
             <span>Voltar para a página</span>
           </button>
 
@@ -466,7 +472,7 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
               <button
                 type="button"
                 onClick={() => setStage('approved')}
-                className="w-full py-4 px-6 rounded-xl bg-[#00AF7B] hover:bg-[#008C62] text-white font-bold text-base shadow-lg transition-all cursor-pointer"
+                className="w-full py-3.5 px-4 sm:py-4 sm:px-6 rounded-xl bg-[#00AF7B] hover:bg-[#008C62] text-white font-bold text-[14px] sm:text-base leading-snug text-center shadow-lg transition-all cursor-pointer"
               >
                 Já fiz o pagamento Pix — Liberar meu acesso
               </button>
@@ -610,7 +616,7 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
                   <button
                     type="button"
                     onClick={() => setMethod('pix')}
-                    className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border-2 text-sm font-bold transition-all cursor-pointer ${
+                    className={`flex items-center justify-center gap-2 py-3 px-2.5 sm:py-3.5 sm:px-4 rounded-xl border-2 text-xs sm:text-sm font-bold text-center leading-tight transition-all cursor-pointer ${
                       method === 'pix'
                         ? 'border-[#00AF7B] bg-[#F0FDF7] text-[#008C62]'
                         : 'border-slate-200 bg-white text-[#546478] hover:border-slate-300'
@@ -623,7 +629,7 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
                   <button
                     type="button"
                     onClick={() => setMethod('credit_card')}
-                    className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border-2 text-sm font-bold transition-all cursor-pointer ${
+                    className={`flex items-center justify-center gap-2 py-3 px-2.5 sm:py-3.5 sm:px-4 rounded-xl border-2 text-xs sm:text-sm font-bold text-center leading-tight transition-all cursor-pointer ${
                       method === 'credit_card'
                         ? 'border-[#00AF7B] bg-[#F0FDF7] text-[#008C62]'
                         : 'border-slate-200 bg-white text-[#546478] hover:border-slate-300'
@@ -853,7 +859,7 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
                         type="text"
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value)}
-                        placeholder="Ex: PRO15"
+                        placeholder="Ex: PRO29"
                         className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:border-[#00AF7B]"
                       />
                       <button
@@ -881,13 +887,13 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 px-6 rounded-xl bg-[#00AF7B] hover:bg-[#008C62] disabled:opacity-70 text-white font-extrabold text-base sm:text-lg shadow-[0_12px_28px_-8px_rgba(0,175,123,0.5)] transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+                className="w-full py-4 px-4 sm:px-6 rounded-xl bg-[#00AF7B] hover:bg-[#008C62] disabled:opacity-70 text-white font-extrabold text-[14px] sm:text-lg leading-snug text-center shadow-[0_12px_28px_-8px_rgba(0,175,123,0.5)] transition-all flex items-center justify-center gap-2 sm:gap-2.5 cursor-pointer"
               >
                 {isSubmitting ? (
                   <span>Processando pedido seguro...</span>
                 ) : (
                   <>
-                    <Lock className="w-4 h-4" />
+                    <Lock className="w-4 h-4 shrink-0" />
                     <span>
                       {method === 'pix'
                         ? `GERAR PIX DE ${formatBRL(totalAmount)}`
@@ -910,6 +916,9 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
                     <SafeImage
                       src={IMAGES.heroMockup}
                       alt="Guia Avançado do Eletricista PRO"
+                      width={763}
+                      height={775}
+                      loading="eager"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -942,7 +951,7 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
                   <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 text-sm text-[#008C62] font-semibold">
                     <span className="inline-flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
-                      Cupom {appliedCoupon} (15% OFF)
+                      Cupom {appliedCoupon} (29% OFF)
                     </span>
                     <span className="tabular-nums">- {formatBRL(discountAmount)}</span>
                   </div>
@@ -982,7 +991,7 @@ export function CheckoutPage({ initialCoupon = null, onBackToLanding }: Checkout
         open={couponPopupOpen}
         onClose={() => setCouponPopupOpen(false)}
         onApplyCoupon={() => {
-          handleApplyCouponCode('PRO15');
+          handleApplyCouponCode('PRO29');
           setCouponOpen(true);
           setCouponPopupOpen(false);
         }}

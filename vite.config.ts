@@ -30,6 +30,22 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      cssMinify: true,
+      target: 'es2020',
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'react-vendor',
+                test: /node_modules[\\/]react/,
+              },
+            ],
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': rootDir,
