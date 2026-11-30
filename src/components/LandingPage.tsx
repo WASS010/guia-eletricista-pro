@@ -237,21 +237,68 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
   }, []);
 
   useEffect(() => {
-    const start = Date.now();
+    if (hasShownExitUpgrade.current) return;
+
+    let idleTimerId: number | null = null;
+
+    const triggerUpgradeModal = () => {
+      if (hasShownExitUpgrade.current || selectedLesson || legalModal) return;
+      hasShownExitUpgrade.current = true;
+      if (idleTimerId !== null) {
+        window.clearTimeout(idleTimerId);
+        idleTimerId = null;
+      }
+      setUpgradeModalOpen(true);
+    };
+
+    const IDLE_MS = 25000;
+    idleTimerId = window.setTimeout(triggerUpgradeModal, IDLE_MS);
+    let lastResetAt = Date.now();
+
+    const resetIdleTimer = () => {
+      if (hasShownExitUpgrade.current) return;
+      const now = Date.now();
+      if (now - lastResetAt < 300) return;
+      lastResetAt = now;
+      if (idleTimerId !== null) window.clearTimeout(idleTimerId);
+      idleTimerId = window.setTimeout(triggerUpgradeModal, IDLE_MS);
+    };
+
     const onMouseLeave = (e: MouseEvent) => {
-      if (
-        e.clientY <= 4 &&
-        !hasShownExitUpgrade.current &&
-        Date.now() - start > 12000 &&
-        !selectedLesson &&
-        !legalModal
-      ) {
-        hasShownExitUpgrade.current = true;
-        setUpgradeModalOpen(true);
+      if (e.clientY <= 10) {
+        triggerUpgradeModal();
       }
     };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        triggerUpgradeModal();
+      }
+    };
+
+    const activityEvents: Array<keyof WindowEventMap> = [
+      'scroll',
+      'touchstart',
+      'pointerdown',
+      'mousemove',
+      'keydown',
+      'wheel',
+    ];
+
     document.addEventListener('mouseleave', onMouseLeave);
-    return () => document.removeEventListener('mouseleave', onMouseLeave);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    activityEvents.forEach((evt) =>
+      window.addEventListener(evt, resetIdleTimer, { passive: true })
+    );
+
+    return () => {
+      if (idleTimerId !== null) window.clearTimeout(idleTimerId);
+      document.removeEventListener('mouseleave', onMouseLeave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      activityEvents.forEach((evt) =>
+        window.removeEventListener(evt, resetIdleTimer)
+      );
+    };
   }, [selectedLesson, legalModal]);
 
   const nudgeMarquee = (
