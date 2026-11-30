@@ -272,7 +272,7 @@ export function UpgradeModal({
             <button
               type="button"
               onClick={onAcceptDiscount}
-              className="w-full py-4 px-4 sm:py-5 sm:px-8 rounded-[16px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[13.5px] sm:text-xl leading-tight text-center shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.5)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all flex items-center justify-center gap-2 sm:gap-2.5 cursor-pointer"
+              className="w-full py-4 px-4 sm:py-5 sm:px-8 rounded-[16px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[13.5px] sm:text-xl leading-tight text-center shadow-[0_6px_0_0_#B47B00,0_14px_28px_-8px_rgba(180,123,0,0.5)] active:translate-y-[3px] active:shadow-[0_3px_0_0_#B47B00,0_8px_16px_-6px_rgba(180,123,0,0.45)] transition-all flex items-center justify-center gap-2 sm:gap-2.5 cursor-pointer touch-manipulation"
             >
               <span>RESGATAR 29% OFF E GARANTIR MEU GUIA PRO</span>
               <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />

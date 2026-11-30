@@ -70,6 +70,11 @@ interface LandingPageProps {
   onOpenCheckout: (coupon?: string | null) => void;
 }
 
+const EXTERNAL_CHECKOUT_URL =
+  'https://pay.lowify.com.br/checkout?product_id=Rv5dB6';
+const UPGRADE_CHECKOUT_URL =
+  'https://pay.lowify.com.br/checkout?product_id=bGdkBe';
+
 function getTodayFormatted(): string {
   const now = new Date();
   const dd = String(now.getDate()).padStart(2, '0');
@@ -1056,8 +1061,8 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
 
               <button
                 type="button"
-                onClick={() => onOpenCheckout(null)}
-                className="w-full py-4 px-4 sm:py-5 sm:px-6 rounded-[14px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[15px] sm:text-xl leading-snug text-center btn-cta-pulse flex items-center justify-center gap-2 sm:gap-2.5 transition-all cursor-pointer"
+                onClick={() => window.location.assign(EXTERNAL_CHECKOUT_URL)}
+                className="w-full py-4 px-4 sm:py-5 sm:px-6 rounded-[14px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[15px] sm:text-xl leading-snug text-center btn-cta-pulse flex items-center justify-center gap-2 sm:gap-2.5 transition-all cursor-pointer touch-manipulation"
               >
                 <span>{OFFER_DATA.cta}</span>
                 <ArrowRight className="w-5 h-5 shrink-0" />
@@ -1344,8 +1349,7 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
             open={upgradeModalOpen}
             onClose={() => setUpgradeModalOpen(false)}
             onAcceptDiscount={() => {
-              setUpgradeModalOpen(false);
-              onOpenCheckout('PRO29');
+              window.location.assign(UPGRADE_CHECKOUT_URL);
             }}
             onKeepOriginal={() => setUpgradeModalOpen(false)}
           />
