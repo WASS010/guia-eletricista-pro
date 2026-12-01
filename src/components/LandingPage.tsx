@@ -43,6 +43,7 @@ import {
   USAGE_SECTION,
 } from '../data/lessonsData';
 import { BlackFridayRibbons } from './BlackFridayRibbons';
+import { redirectToCheckout } from '../utils/tracking';
 
 const LessonPreviewModal = lazy(() =>
   import('./Modals').then((m) => ({ default: m.LessonPreviewModal }))
@@ -72,8 +73,10 @@ interface LandingPageProps {
 
 const EXTERNAL_CHECKOUT_URL =
   'https://pay.lowify.com.br/checkout?product_id=Rv5dB6';
+const EXTERNAL_CHECKOUT_VALUE = 27.0;
 const UPGRADE_CHECKOUT_URL =
   'https://pay.lowify.com.br/checkout?product_id=bGdkBe';
+const UPGRADE_CHECKOUT_VALUE = 19.9;
 
 function getTodayFormatted(): string {
   const now = new Date();
@@ -1108,7 +1111,9 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
 
               <button
                 type="button"
-                onClick={() => window.location.assign(EXTERNAL_CHECKOUT_URL)}
+                onClick={() =>
+                  redirectToCheckout(EXTERNAL_CHECKOUT_URL, EXTERNAL_CHECKOUT_VALUE)
+                }
                 className="w-full py-4 px-4 sm:py-5 sm:px-6 rounded-[14px] bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[15px] sm:text-xl leading-snug text-center btn-cta-pulse flex items-center justify-center gap-2 sm:gap-2.5 transition-all cursor-pointer touch-manipulation"
               >
                 <span>{OFFER_DATA.cta}</span>
@@ -1396,7 +1401,7 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
             open={upgradeModalOpen}
             onClose={() => setUpgradeModalOpen(false)}
             onAcceptDiscount={() => {
-              window.location.assign(UPGRADE_CHECKOUT_URL);
+              redirectToCheckout(UPGRADE_CHECKOUT_URL, UPGRADE_CHECKOUT_VALUE);
             }}
             onKeepOriginal={() => setUpgradeModalOpen(false)}
           />
