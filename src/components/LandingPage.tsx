@@ -261,11 +261,13 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0B0F14]">
       {/* Top Offer Bar */}
-      <div className="bg-[#0B0F14] text-white border-b border-[#1E40AF]/60 text-center font-medium tracking-wider text-xs sm:text-[15px] py-2.5 px-4 relative z-40">
+      <div className="bg-[#F5B800] text-[#0B0F14] border-b border-[#B47B00]/45 text-center font-bold tracking-wider text-xs sm:text-[15px] py-2.5 px-4 relative z-40 shadow-sm">
         <span className="inline-flex items-center gap-1.5 flex-wrap justify-center">
-          <Zap className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
-          <span>{HERO_DATA.offerBarText}</span>
-          <strong className="text-[#FACC15] font-semibold tabular-nums">{todayDate}</strong>
+          <Zap className="w-3.5 h-3.5 text-white shrink-0 drop-shadow-[0_1px_2px_rgba(11,15,20,0.45)]" />
+          <span className="text-[#0B0F14]">{HERO_DATA.offerBarText}</span>
+          <strong className="text-white font-extrabold tabular-nums underline decoration-white/75 underline-offset-2 drop-shadow-[0_1px_2px_rgba(11,15,20,0.45)]">
+            {todayDate}
+          </strong>
         </span>
       </div>
 
