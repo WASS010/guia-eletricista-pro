@@ -146,32 +146,6 @@
   transform: translateY(0);
 }
 
-@keyframes letterWaveWrite {
-  0% {
-    opacity: 0;
-    transform: translate3d(-10px, 5px, 0) scale(0.96);
-  }
-  58% {
-    opacity: 1;
-    transform: translate3d(1px, -3px, 0) scale(1.02);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-.wave-char {
-  display: inline-block;
-  opacity: 0;
-  transform: translate3d(-10px, 5px, 0);
-}
-
-[data-wave-text].in .wave-char {
-  animation: letterWaveWrite 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--char-delay, 0ms);
-}
-
 @keyframes bfScrollLeft {
   0% {
     transform: translate3d(0, 0, 0);
@@ -347,11 +321,6 @@
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-  .wave-char {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
   }
   html {
     scroll-behavior: auto;

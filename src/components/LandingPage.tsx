@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Clock,
   Cpu,
   Eye,
   FileSearch,
@@ -108,74 +107,9 @@ const MECHANISM_ICONS: Record<string, React.ReactNode> = {
   revisao: <RefreshCw className="w-7 h-7 text-[#1E40AF]" />,
 };
 
-interface WaveSegment {
-  text: string;
-  className?: string;
-}
-
-function WaveText({
-  text,
-  segments,
-}: {
-  text?: string;
-  segments?: WaveSegment[];
-}) {
-  const segList: WaveSegment[] = segments ?? (text ? [{ text }] : []);
-  const allChars = segList.reduce(
-    (sum, seg) => sum + seg.text.replace(/\s+/g, '').length,
-    0
-  );
-  let charCounter = 0;
-
-  return (
-    <>
-      {segList.map((seg, sIdx) => {
-        const tokens = seg.text.split(/(\s+)/);
-        const content = tokens.map((token, tIdx) => {
-          if (!token) return null;
-          if (/^\s+$/.test(token)) {
-            return <React.Fragment key={`sp-${sIdx}-${tIdx}`}> </React.Fragment>;
-          }
-          return (
-            <span
-              key={`w-${sIdx}-${tIdx}`}
-              className="inline-block whitespace-nowrap"
-            >
-              {Array.from(token).map((ch, cIdx) => {
-                const delayMs =
-                  allChars > 1
-                    ? Math.round((charCounter / (allChars - 1)) * 520)
-                    : 0;
-                charCounter += 1;
-                return (
-                  <span
-                    key={`c-${sIdx}-${tIdx}-${cIdx}`}
-                    className="wave-char"
-                    style={{ '--char-delay': `${delayMs}ms` } as React.CSSProperties}
-                  >
-                    {ch}
-                  </span>
-                );
-              })}
-            </span>
-          );
-        });
-
-        return seg.className ? (
-          <em key={`seg-${sIdx}`} className={`not-italic ${seg.className}`}>
-            {content}
-          </em>
-        ) : (
-          <React.Fragment key={`seg-${sIdx}`}>{content}</React.Fragment>
-        );
-      })}
-    </>
-  );
-}
-
 export function LandingPage({ onOpenCheckout }: LandingPageProps) {
   const [todayDate, setTodayDate] = useState(getTodayFormatted);
-  const [countdownSeconds, setCountdownSeconds] = useState(19 * 60);
+  const [countdownSeconds, setCountdownSeconds] = useState(4 * 60);
   const [comparePercent, setComparePercent] = useState(42);
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(-1);
 
@@ -203,7 +137,7 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
 
   useEffect(() => {
     const els = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-reveal], [data-wave-text]')
+      document.querySelectorAll<HTMLElement>('[data-reveal]')
     );
     if (!els.length) return;
 
@@ -452,11 +386,8 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-white border-y border-[#1E40AF]/20 py-16 sm:py-24">
         <div className="max-w-[1160px] mx-auto px-5">
           <div data-reveal="" className="text-center max-w-[780px] mx-auto">
-            <h2
-              data-wave-text=""
-              className="text-[26px] sm:text-[38px] font-semibold leading-[1.14] text-[#0B0F14] text-balance"
-            >
-              <WaveText text={PAIN_DATA.title} />
+            <h2 className="text-[26px] sm:text-[38px] font-semibold leading-[1.14] text-[#0B0F14] text-balance">
+              {PAIN_DATA.title}
             </h2>
             <p className="mt-4 text-base sm:text-lg font-medium text-[#1E40AF]">
               {PAIN_DATA.subtitle}
@@ -489,17 +420,11 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
             style={{ '--reveal-delay': '140ms' } as React.CSSProperties}
             className="max-w-[700px] mx-auto mt-9 text-center space-y-2.5"
           >
-            <p
-              data-wave-text=""
-              className="text-[16px] sm:text-[18px] font-bold text-[#0B0F14] text-balance"
-            >
-              <WaveText text={PAIN_DATA.closingBold} />
+            <p className="text-[16px] sm:text-[18px] font-bold text-[#0B0F14] text-balance">
+              {PAIN_DATA.closingBold}
             </p>
-            <p
-              data-wave-text=""
-              className="text-[15px] sm:text-[16.5px] font-semibold text-[#162D59]"
-            >
-              <WaveText text={PAIN_DATA.closingSub} />
+            <p className="text-[15px] sm:text-[16.5px] font-semibold text-[#162D59]">
+              {PAIN_DATA.closingSub}
             </p>
           </div>
         </div>
@@ -509,14 +434,11 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-[#162D59] py-16 sm:py-20 overflow-hidden" id="previas">
         <div className="max-w-[1160px] mx-auto px-5">
           <div data-reveal="" className="text-center max-w-[780px] mx-auto mb-10">
-            <h2
-              data-wave-text=""
-              className="text-[26px] sm:text-[40px] font-semibold leading-[1.1] !text-white text-balance"
-            >
-              <WaveText text="Veja por dentro o material que vai transformar sua forma de estudar elétrica." />
+            <h2 className="text-[26px] sm:text-[40px] font-semibold leading-[1.1] !text-white text-balance">
+              Veja por dentro o material que vai transformar sua forma de estudar elétrica.
             </h2>
-            <p data-wave-text="" className="text-sm sm:text-base text-[#DBEAFE] mt-3">
-              <WaveText text="São 180 fichas visuais que organizam o conhecimento técnico em explicações claras, objetivas e ilustradas. Clique em qualquer ficha abaixo para ampliar." />
+            <p className="text-sm sm:text-base text-[#DBEAFE] mt-3">
+              São 180 fichas visuais que organizam o conhecimento técnico em explicações claras, objetivas e ilustradas. Clique em qualquer ficha abaixo para ampliar.
             </p>
           </div>
         </div>
@@ -586,11 +508,8 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-white py-16 sm:py-20">
         <div className="max-w-[1160px] mx-auto px-5">
           <div data-reveal="" className="text-center max-w-[780px] mx-auto mb-11">
-            <h2
-              data-wave-text=""
-              className="text-[26px] sm:text-[40px] font-semibold leading-[1.12] text-[#0B0F14] text-balance"
-            >
-              <WaveText text={MECHANISM_DATA.title} />
+            <h2 className="text-[26px] sm:text-[40px] font-semibold leading-[1.12] text-[#0B0F14] text-balance">
+              {MECHANISM_DATA.title}
             </h2>
           </div>
 
@@ -633,17 +552,11 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-[#162D59] py-16 sm:py-20">
         <div className="max-w-[1160px] mx-auto px-5">
           <div data-reveal="" className="text-center max-w-[780px] mx-auto mb-10">
-            <h2
-              data-wave-text=""
-              className="text-[26px] sm:text-[40px] font-semibold leading-[1.12] !text-white text-balance"
-            >
-              <WaveText text={COMPARISON_DATA.title} />
+            <h2 className="text-[26px] sm:text-[40px] font-semibold leading-[1.12] !text-white text-balance">
+              {COMPARISON_DATA.title}
             </h2>
-            <p
-              data-wave-text=""
-              className="text-sm sm:text-base text-[#DBEAFE] mt-3 max-w-[60ch] mx-auto leading-relaxed"
-            >
-              <WaveText text={COMPARISON_DATA.lead} />
+            <p className="text-sm sm:text-base text-[#DBEAFE] mt-3 max-w-[60ch] mx-auto leading-relaxed">
+              {COMPARISON_DATA.lead}
             </p>
             <p className="text-base sm:text-lg font-bold text-[#FACC15] mt-3">
               {COMPARISON_DATA.subtitle}
@@ -761,11 +674,8 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       {/* BLOCO 06 — DEMONSTRAÇÃO DO PRODUTO */}
       <section className="bg-white py-16 sm:py-20 overflow-hidden">
         <div className="max-w-[1160px] mx-auto px-5 mb-9 text-center">
-          <h2
-            data-wave-text=""
-            className="text-[26px] sm:text-[40px] font-semibold leading-[1.12] text-[#0B0F14] text-balance"
-          >
-            <WaveText text={USAGE_SECTION.title} />
+          <h2 className="text-[26px] sm:text-[40px] font-semibold leading-[1.12] text-[#0B0F14] text-balance">
+            {USAGE_SECTION.title}
           </h2>
           <p
             data-reveal=""
@@ -845,11 +755,8 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
               className="w-full h-auto aspect-[4/3] object-contain drop-shadow-[0_18px_32px_rgba(37,99,235,0.28)]"
             />
           </div>
-          <h2
-            data-wave-text=""
-            className="text-[24px] sm:text-[38px] font-semibold !text-white max-w-[26ch] mx-auto leading-tight mb-5 text-balance"
-          >
-            <WaveText text={URGENCY_SECTION.title} />
+          <h2 className="text-[24px] sm:text-[38px] font-semibold !text-white max-w-[26ch] mx-auto leading-tight mb-5 text-balance">
+            {URGENCY_SECTION.title}
           </h2>
           <div className="space-y-3 text-sm sm:text-base text-[#DBEAFE] max-w-[56ch] mx-auto mb-5 leading-relaxed">
             {URGENCY_SECTION.paragraphs.map((paragraph) => (
@@ -874,11 +781,8 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-[#162D59] py-16 sm:py-20">
         <div className="max-w-[1160px] mx-auto px-5">
           <div data-reveal="" className="text-center max-w-[760px] mx-auto mb-11">
-            <h2
-              data-wave-text=""
-              className="text-[26px] sm:text-[40px] font-semibold leading-[1.1] !text-white text-balance"
-            >
-              <WaveText text={FOR_WHOM_DATA.title} />
+            <h2 className="text-[26px] sm:text-[40px] font-semibold leading-[1.1] !text-white text-balance">
+              {FOR_WHOM_DATA.title}
             </h2>
           </div>
 
@@ -912,11 +816,8 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-white py-16 sm:py-20">
         <div className="max-w-[1160px] mx-auto px-5">
           <div data-reveal="" className="text-center max-w-[780px] mx-auto mb-11">
-            <h2
-              data-wave-text=""
-              className="text-[26px] sm:text-[40px] font-semibold leading-[1.12] text-[#0B0F14] text-balance"
-            >
-              <WaveText text={RECEIVE_DATA.title} />
+            <h2 className="text-[26px] sm:text-[40px] font-semibold leading-[1.12] text-[#0B0F14] text-balance">
+              {RECEIVE_DATA.title}
             </h2>
           </div>
 
@@ -951,7 +852,7 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
                   key={item}
                   className="flex items-start gap-3 font-semibold text-[#0B0F14] text-[15px]"
                 >
-                  <CheckCircleBadge size="sm" />
+                  <CheckCircleBadge size="sm" color="green" />
                   <span className="leading-snug">{item}</span>
                 </li>
               ))}
@@ -968,17 +869,11 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-[#162D59] py-16 sm:py-20">
         <div className="max-w-[1160px] mx-auto px-5">
           <div data-reveal="" className="text-center mb-10 max-w-[760px] mx-auto">
-            <h2
-              data-wave-text=""
-              className="text-[28px] sm:text-[44px] font-bold !text-white leading-tight my-2"
-            >
-              <WaveText text="E NÃO PARA POR AÍ..." />
+            <h2 className="text-[28px] sm:text-[44px] font-bold !text-white leading-tight my-2">
+              E NÃO PARA POR AÍ...
             </h2>
-            <p
-              data-wave-text=""
-              className="text-sm sm:text-base text-[#DBEAFE] mt-2 leading-relaxed"
-            >
-              <WaveText text="Além do Guia Avançado do Eletricista PRO, você também poderá receber quatro materiais complementares para ampliar seus estudos." />
+            <p className="text-sm sm:text-base text-[#DBEAFE] mt-2 leading-relaxed">
+              Além do Guia Avançado do Eletricista PRO, você também poderá receber quatro materiais complementares para ampliar seus estudos.
             </p>
             <span className="inline-flex items-center gap-2 mt-5 bg-[#00D67D] text-[#0B0F14] font-bold text-sm sm:text-base px-6 py-3 rounded-full shadow-[0_10px_24px_-8px_rgba(0,214,125,0.45)]">
               <span aria-hidden="true" className="text-base sm:text-lg leading-none">
@@ -1035,19 +930,17 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-white py-16 sm:py-20" id="oferta">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-5">
           <div data-reveal="" className="text-center max-w-[760px] mx-auto mb-10">
-            <span className="inline-flex items-center gap-2 bg-gradient-to-r from-[#DC2626] via-[#EF4444] to-[#DC2626] text-white border border-[#FCA5A5]/50 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-[0_10px_26px_-6px_rgba(220,38,38,0.68)] tracking-wide">
-              <Clock className="w-4 h-4 shrink-0 text-[#FACC15]" />
+            <span className="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 bg-gradient-to-r from-[#DC2626] via-[#EF4444] to-[#DC2626] text-white border-2 border-[#FCA5A5]/65 font-extrabold text-sm sm:text-lg px-5 sm:px-7 py-3 sm:py-3.5 rounded-full shadow-[0_14px_32px_-6px_rgba(220,38,38,0.75)] tracking-wide">
               <span className="hidden sm:inline">{OFFER_DATA.urgLabel}</span>
-              <span className="sm:hidden">{OFFER_DATA.urgLabelShort}</span>
-              <b className="tabular-nums bg-[#0B0F14] text-[#FACC15] font-extrabold px-2.5 py-0.5 rounded-md border border-white/15">
+              <span className="sm:hidden text-base font-black tracking-wide leading-tight">
+                {OFFER_DATA.urgLabelShort}
+              </span>
+              <b className="tabular-nums bg-[#0B0F14] text-[#FACC15] font-extrabold text-base sm:text-xl px-3 sm:px-3.5 py-1 rounded-lg border border-white/20">
                 {formatMinutesCountdown(countdownSeconds)}
               </b>
             </span>
-            <h2
-              data-wave-text=""
-              className="text-[26px] sm:text-[40px] font-semibold leading-[1.1] text-[#0B0F14] mt-4 text-balance"
-            >
-              <WaveText text={OFFER_DATA.title} />
+            <h2 className="text-[26px] sm:text-[40px] font-semibold leading-[1.1] text-[#0B0F14] mt-4 text-balance">
+              {OFFER_DATA.title}
             </h2>
           </div>
 
@@ -1210,11 +1103,8 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-[#162D59] py-16 sm:py-20">
         <div className="max-w-[1160px] mx-auto px-5">
           <div data-reveal="" className="text-center max-w-[780px] mx-auto mb-11">
-            <h2
-              data-wave-text=""
-              className="text-[26px] sm:text-[40px] font-semibold !text-white text-balance"
-            >
-              <WaveText text={STEPS_DATA.title} />
+            <h2 className="text-[26px] sm:text-[40px] font-semibold !text-white text-balance">
+              {STEPS_DATA.title}
             </h2>
           </div>
 
@@ -1261,11 +1151,8 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
       <section className="bg-white py-16 sm:py-20">
         <div className="max-w-[1160px] mx-auto px-5">
           <div data-reveal="" className="text-center max-w-[760px] mx-auto mb-10">
-            <h2
-              data-wave-text=""
-              className="text-[26px] sm:text-[40px] font-semibold text-[#0B0F14]"
-            >
-              <WaveText text={FAQ_DATA.title} />
+            <h2 className="text-[26px] sm:text-[40px] font-semibold text-[#0B0F14]">
+              {FAQ_DATA.title}
             </h2>
           </div>
 
@@ -1324,19 +1211,14 @@ export function LandingPage({ onOpenCheckout }: LandingPageProps) {
             <Zap className="w-3.5 h-3.5 text-[#FACC15]" />
             <span>{CLOSING_DATA.eyebrow}</span>
           </span>
-          <h2
-            data-wave-text=""
-            className="!text-white max-w-[26ch] font-bold text-2xl sm:text-[36px] leading-tight text-balance"
-          >
-            <WaveText
-              segments={[
-                { text: CLOSING_DATA.titleStart },
-                { text: CLOSING_DATA.titleAccent, className: 'text-[#FACC15]' },
-              ]}
-            />
+          <h2 className="!text-white max-w-[26ch] font-bold text-2xl sm:text-[36px] leading-tight text-balance">
+            {CLOSING_DATA.titleStart}
+            <em className="not-italic text-[#FACC15]">
+              {CLOSING_DATA.titleAccent}
+            </em>
           </h2>
-          <p data-wave-text="" className="text-sm sm:text-base font-bold text-white">
-            <WaveText text={CLOSING_DATA.highlight} />
+          <p className="text-sm sm:text-base font-bold text-white">
+            {CLOSING_DATA.highlight}
           </p>
           <button
             type="button"

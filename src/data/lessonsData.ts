@@ -478,7 +478,7 @@ export const BONUSES: BonusItem[] = [
 
 export const OFFER_DATA = {
   urgLabel: 'CONDIÇÃO ESPECIAL · A OFERTA TERMINA EM',
-  urgLabelShort: 'TERMINA EM',
+  urgLabelShort: 'ESSA OFERTA TERMINA EM',
   badgeTop: 'CONDIÇÃO ESPECIAL',
   title: 'Leve o Guia Avançado do Eletricista PRO completo.',
   miniUrg: 'PAGAMENTO ÚNICO • SEM MENSALIDADES',
