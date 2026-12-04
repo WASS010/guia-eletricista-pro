@@ -12,6 +12,37 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      // Ensures the <link rel="preload" as="image"> in dist/index.html matches the exact
+      // Vite-hashed asset URLs used by Hero <img srcSet>, avoiding double downloads.
+      {
+        name: 'sync-hero-preload-urls',
+        apply: 'build',
+        transformIndexHtml: {
+          order: 'post',
+          handler(html: string, ctx) {
+            const bundle = ctx.bundle;
+            if (!bundle) return html;
+            const keys = Object.keys(bundle);
+            const mobileAsset = keys.find(
+              (k) => k.startsWith('assets/guia_eletricista_pro-480-') && k.endsWith('.webp')
+            );
+            const desktopAsset = keys.find(
+              (k) =>
+                k.startsWith('assets/guia_eletricista_pro-') &&
+                !k.startsWith('assets/guia_eletricista_pro-480-') &&
+                k.endsWith('.webp')
+            );
+            let out = html;
+            if (mobileAsset) {
+              out = out.replaceAll('/src/assets/images/guia_eletricista_pro-480.webp', `/${mobileAsset}`);
+            }
+            if (desktopAsset) {
+              out = out.replaceAll('/src/assets/images/guia_eletricista_pro.webp', `/${desktopAsset}`);
+            }
+            return out;
+          },
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." still resolve in production builds on Vercel.
       {

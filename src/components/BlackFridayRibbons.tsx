@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface BlackFridayRibbonsProps {
   text?: string;
@@ -22,7 +22,6 @@ function RibbonTrack({
       className={`bf-track ${direction === 'left' ? 'bf-track--left' : 'bf-track--right'}`}
       aria-hidden="true"
     >
-      {/* Bloco 1 + Bloco 2 duplicados para loop infinito sem pulo (0% -> -50%) */}
       {[0, 1].map((copyIndex) => (
         <div key={copyIndex} className="flex items-center">
           {items.map((idx) => (
@@ -42,11 +41,36 @@ export function BlackFridayRibbons({
   variant = 'divider',
   className = '',
 }: BlackFridayRibbonsProps) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(variant === 'fixed-corners');
+
+  useEffect(() => {
+    if (variant === 'fixed-corners') return;
+    const el = wrapRef.current;
+    if (!el || !('IntersectionObserver' in window)) {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { rootMargin: '120px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [variant]);
+
   const wrapClass =
     variant === 'fixed-corners' ? 'bf-fixed-wrap' : 'bf-divider-wrap';
 
   return (
-    <div className={`${wrapClass} ${className}`.trim()} aria-hidden="true">
+    <div
+      ref={wrapRef}
+      className={`${wrapClass} ${inView ? '' : 'anim-paused'} ${className}`.trim()}
+      aria-hidden="true"
+    >
       <div className="bf-ribbon bf-ribbon--black">
         <RibbonTrack text={text} direction="right" />
       </div>

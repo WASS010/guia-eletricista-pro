@@ -1,5 +1,15 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, Check, Lock, Sparkles, Tag, X, Zap } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Lock,
+  Sparkles,
+  Tag,
+  X,
+  Zap,
+} from 'lucide-react';
 import { IMAGES, LessonPreview } from '../data/lessonsData';
 import { SafeImage } from './VisualAssets';
 
@@ -7,87 +17,129 @@ interface LessonPreviewModalProps {
   lesson: LessonPreview | null;
   onClose: () => void;
   onGoToOffer: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  currentIndex?: number;
+  totalCount?: number;
 }
 
 export function LessonPreviewModal({
   lesson,
   onClose,
   onGoToOffer,
+  onPrev,
+  onNext,
+  currentIndex = 0,
+  totalCount = 12,
 }: LessonPreviewModalProps) {
   useEffect(() => {
     if (!lesson) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft' && onPrev) onPrev();
+      if (e.key === 'ArrowRight' && onNext) onNext();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lesson, onClose]);
+  }, [lesson, onClose, onPrev, onNext]);
 
   if (!lesson) return null;
 
+  const positionLabel = `${String(currentIndex + 1).padStart(2, '0')}/${String(
+    totalCount
+  ).padStart(2, '0')}`;
+
   return (
     <div
-      className="fixed inset-0 z-[1100] flex items-center justify-center p-4 bg-[#0B0F14]/80 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-[1100] flex items-center justify-center p-3 sm:p-4 bg-[#0B0F14]/85 backdrop-blur-sm overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="lesson-modal-title"
     >
       <div
-        className="relative w-full max-w-3xl bg-white rounded-[26px] border-2 border-[#1E40AF]/45 shadow-2xl overflow-hidden my-auto"
+        className="relative w-full max-w-3xl bg-white rounded-[24px] border-2 border-[#1E40AF]/45 shadow-2xl overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Fechar prévia da ficha"
-          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#0B0F14]/10 hover:bg-[#0B0F14] text-[#0B0F14] hover:text-white grid place-items-center transition-colors cursor-pointer"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-11 h-11 rounded-full bg-[#0B0F14]/10 hover:bg-[#0B0F14] text-[#0B0F14] hover:text-white grid place-items-center transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="grid md:grid-cols-[0.95fr_1.15fr] items-stretch">
-          <div className="bg-[#EEF3FA] p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[#1E40AF]/25">
-            <div className="w-full max-w-[260px] aspect-[470/800] rounded-2xl overflow-hidden shadow-lg border border-[#0B0F14]/10 bg-white">
+        <div className="grid md:grid-cols-[1fr_1.05fr] items-stretch">
+          <div className="bg-[#EEF3FA] p-4 sm:p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[#1E40AF]/25">
+            <div className="w-full max-w-[270px] sm:max-w-[300px] aspect-[470/800] rounded-2xl overflow-hidden shadow-lg border border-[#0B0F14]/10 bg-white">
               <SafeImage
                 src={lesson.image}
                 alt={`${lesson.number}: ${lesson.title}`}
                 fallbackTitle={`${lesson.number} — ${lesson.title}`}
-                className="w-full h-full object-cover object-center"
+                width={469}
+                height={800}
+                loading="eager"
+                className="w-full h-full object-contain object-center"
               />
             </div>
-            <p className="mt-3 text-xs font-medium text-[#475569] text-center">
+
+            {onPrev && onNext && (
+              <div className="mt-3 flex items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={onPrev}
+                  aria-label="Ficha anterior"
+                  className="w-11 h-11 rounded-full bg-white text-[#0B0F14] hover:bg-[#FACC15] border border-[#1E40AF]/25 shadow-sm grid place-items-center transition-colors cursor-pointer touch-manipulation"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <span className="text-sm font-bold text-[#162D59] tabular-nums min-w-[4ch] text-center">
+                  {positionLabel}
+                </span>
+                <button
+                  type="button"
+                  onClick={onNext}
+                  aria-label="Próxima ficha"
+                  className="w-11 h-11 rounded-full bg-white text-[#0B0F14] hover:bg-[#FACC15] border border-[#1E40AF]/25 shadow-sm grid place-items-center transition-colors cursor-pointer touch-manipulation"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            )}
+
+            <p className="mt-2.5 text-xs font-medium text-[#475569] text-center">
               Formato folha A4 · Alta definição para celular, tablet ou impressão
             </p>
           </div>
 
-          <div className="p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div className="p-5 sm:p-7 flex flex-col justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E40AF]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E40AF] pr-10">
                 <span>{lesson.number}</span>
                 <span aria-hidden="true">·</span>
                 <span>{lesson.reference}</span>
               </div>
               <h3
                 id="lesson-modal-title"
-                className="text-2xl font-bold text-[#0B0F14] mt-1 leading-tight"
+                className="text-xl sm:text-2xl font-bold text-[#0B0F14] mt-1 leading-tight"
               >
                 {lesson.title}
               </h3>
 
-              <div className="mt-4 space-y-3 text-sm text-[#0B0F14]">
+              <div className="mt-4 space-y-3 text-sm sm:text-base text-[#0B0F14]">
                 <div className="p-3.5 rounded-xl bg-[#EEF3FA] border border-[#1E40AF]/25">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#162D59] mb-1">
                     Situação técnica
                   </p>
-                  <p className="leading-relaxed">{lesson.situation}</p>
+                  <p className="text-sm leading-relaxed">{lesson.situation}</p>
                 </div>
 
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B0F14] mb-0.5">
                     Conceito central
                   </p>
-                  <p className="text-[#475569] leading-relaxed">{lesson.principle}</p>
+                  <p className="text-sm text-[#475569] leading-relaxed">{lesson.principle}</p>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-3">
@@ -95,7 +147,7 @@ export function LessonPreviewModal({
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#162D59] mb-1">
                       Compreensão visual
                     </p>
-                    <p className="text-xs leading-relaxed text-[#0B0F14]">
+                    <p className="text-xs sm:text-[13px] leading-relaxed text-[#0B0F14]">
                       {lesson.jesusStep}
                     </p>
                   </div>
@@ -103,7 +155,7 @@ export function LessonPreviewModal({
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B0F14] mb-1">
                       Ponto de atenção
                     </p>
-                    <p className="text-xs leading-relaxed text-[#0B0F14]">
+                    <p className="text-xs sm:text-[13px] leading-relaxed text-[#0B0F14]">
                       {lesson.commonMistake}
                     </p>
                   </div>
@@ -113,13 +165,9 @@ export function LessonPreviewModal({
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B0F14] mb-0.5">
                     Revisão prática na ficha
                   </p>
-                  <p className="text-[#0B0F14] font-medium leading-relaxed">
+                  <p className="text-sm text-[#0B0F14] font-medium leading-relaxed">
                     {lesson.dailyAction}
                   </p>
-                </div>
-
-                <div className="pt-2 border-t border-[#1E40AF]/20">
-                  <p className="text-xs italic text-[#475569]">“{lesson.prayer}”</p>
                 </div>
               </div>
             </div>
@@ -130,9 +178,9 @@ export function LessonPreviewModal({
                 onClose();
                 onGoToOffer();
               }}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 sm:px-6 rounded-xl bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[14px] sm:text-base leading-snug text-center shadow-[0_10px_24px_-8px_rgba(245,184,0,0.45)] transition-all cursor-pointer"
+              className="w-full min-h-[54px] inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-[#F5B800] hover:bg-[#E5A800] text-[#0B0F14] font-bold text-[15px] sm:text-base leading-snug text-center shadow-[0_10px_24px_-8px_rgba(245,184,0,0.45)] transition-all cursor-pointer touch-manipulation"
             >
-              <span>QUERO AS 180 FICHAS VISUAIS</span>
+              <span>QUERO ACESSAR AS 180 FICHAS</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
@@ -205,7 +253,7 @@ export function UpgradeModal({
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#1E40AF]">
               Condição exclusiva de permanência
             </span>
-            <span className="bg-[#2F6F54] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full shadow-sm whitespace-nowrap">
+            <span className="bg-[#627D3F] text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full shadow-sm whitespace-nowrap">
               Cupom PRO29 aplicado
             </span>
           </div>
@@ -231,7 +279,7 @@ export function UpgradeModal({
                   'Bônus #04: Caderno de Revisão do Eletricista PRO',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 w-5 h-5 rounded-full bg-[#00B86B] text-white grid place-items-center shrink-0">
+                    <span className="mt-0.5 w-5 h-5 rounded-full bg-[#688246] text-white grid place-items-center shrink-0">
                       <Check className="w-3 h-3" strokeWidth={3} />
                     </span>
                     <span className="leading-snug">{item}</span>
@@ -245,10 +293,14 @@ export function UpgradeModal({
 
             <div className="relative overflow-hidden bg-[#0B0F14] text-white rounded-2xl p-4 sm:p-5 text-center shadow-lg border border-[#FACC15]/40">
               <img
-                src={IMAGES.heroMockup}
+                src={IMAGES.heroMockupMobile}
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover scale-110 blur-[6px] opacity-40 pointer-events-none select-none"
+                width={480}
+                height={488}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover scale-110 blur-[4px] opacity-40 pointer-events-none select-none"
               />
               <div
                 className="absolute inset-0 bg-[#0B0F14]/55 pointer-events-none"

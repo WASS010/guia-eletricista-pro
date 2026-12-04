@@ -147,9 +147,21 @@ export function PurchaseNotificationPopup() {
   useEffect(() => {
     if (dismissed) return;
 
+    const INTERVALS_MS = [7000, 6000, 9000] as const;
+    let lastInterval: number | null = null;
     let visibleTimer: number | undefined;
     let pauseTimer: number | undefined;
     let cancelled = false;
+
+    const getNextPauseMs = () => {
+      const options =
+        lastInterval === null
+          ? [...INTERVALS_MS]
+          : INTERVALS_MS.filter((ms) => ms !== lastInterval);
+      const chosen = options[Math.floor(Math.random() * options.length)];
+      lastInterval = chosen;
+      return chosen;
+    };
 
     const showAndScheduleNext = (idx: number) => {
       if (cancelled || idx >= queue.length) return;
@@ -164,7 +176,7 @@ export function PurchaseNotificationPopup() {
 
         if (idx + 1 >= queue.length) return;
 
-        const pauseMs = 3000 + Math.floor(Math.random() * 1001); // pausa de 3s a 4s entre cada notificação
+        const pauseMs = getNextPauseMs(); // varia entre 7s, 6s e 9s entre cada notificação
         pauseTimer = window.setTimeout(() => {
           showAndScheduleNext(idx + 1);
         }, pauseMs);
@@ -228,8 +240,8 @@ export function PurchaseNotificationPopup() {
             Comprou{' '}
             <strong className="font-semibold text-[#FACC15]">{current.product}</strong>
           </p>
-          <p className="inline-flex items-center gap-1 text-[9.5px] font-semibold text-[#6EE7B7] leading-none mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00E588] inline-block online-dot-slow" />
+          <p className="inline-flex items-center gap-1 text-[9.5px] font-semibold text-[#B5CC8E] leading-none mt-0.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#8EAD60] inline-block online-dot-slow" />
             <span>{current.timeAgo}</span>
           </p>
         </div>
