@@ -822,8 +822,11 @@ export function LandingBelowFold({
         </div>
       </section>
 
+      {/* Faixas de Black Friday cruzadas acima do cronômetro da oferta */}
+      <BlackFridayRibbons text="OFERTA BLACK FRIDAY" variant="divider" className="-my-6 sm:-my-8" />
+
       {/* BLOCO 11 — OFERTA PRINCIPAL */}
-      <section className="bg-white py-16 sm:py-20" id="oferta">
+      <section className="bg-white pt-14 sm:pt-16 pb-16 sm:pb-20" id="oferta">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-5">
           <div data-reveal="" className="text-center max-w-[760px] mx-auto mb-10">
             <OfferCountdownBadge />
@@ -939,9 +942,6 @@ export function LandingBelowFold({
           </div>
         </div>
       </section>
-
-      {/* Faixas de Black Friday cruzadas entre a oferta e a garantia */}
-      <BlackFridayRibbons text="OFERTA BLACK FRIDAY" variant="divider" className="-my-6 sm:-my-8" />
 
       {/* BLOCO 12 — GARANTIA */}
       <section className="cv-section bg-white py-16 sm:py-20">
